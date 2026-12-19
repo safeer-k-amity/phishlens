@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishLens - check a link before you click</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Phish<span>Lens</span></h1>
+      <p class="tag">Check a link before you click it. PhishLens never opens the page.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="single" aria-selected="true">Check a link</button>
+      <button role="tab" class="tab" data-tab="batch" aria-selected="false">Check many links</button>
+      <button role="tab" class="tab" data-tab="history" aria-selected="false">History</button>
+      <button role="tab" class="tab" data-tab="about" aria-selected="false">How it works</button>
+    </nav>
+
+    <section id="single" class="panel active">
+      <form id="check-form" class="card">
+        <label for="url">Paste the link you received</label>
+        <div class="row">
+          <input id="url" name="url" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="e.g. https://secure-login-update.example.xyz/verify">
+          <button type="submit" id="check-btn">Check</button>
+        </div>
+        <p class="hint">Try: <a href="#" class="sample">sbi.co.in</a>
+          <a href="#" class="sample">paypal-account-verify-login.web.app</a>
+          <a href="#" class="sample">http://192.168.4.20/bank/login</a></p>
+      </form>
+      <div id="result" class="card result hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="batch" class="panel">
+      <div class="card">
+        <label for="batch-input">Paste up to 100 links, one per line</label>
+        <textarea id="batch-input" rows="8" spellcheck="false"></textarea>
+        <button id="batch-btn">Check all</button>
+        <div id="batch-result"></div>
+      </div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="card">
+        <div class="row between">
+          <h2>Recent checks on this computer</h2>
+          <button id="clear-btn" class="secondary">Clear history</button>
+        </div>
+        <div id="history-list"></div>
+      </div>
+    </section>
+
+    <section id="about" class="panel">
+      <div class="card prose">
+        <h2>How PhishLens decides</h2>
+        <p>PhishLens looks only at the site name in a link, such as
+          <code>paypal-verify.web.app</code>. It does not visit the page, so checking a link is safe.</p>
+        <p>Two machine-learning models read the name. One measures 22 properties,
+          like length, hyphens, numbers, brand names and free hosting services. The other learns
+          which letter patterns are common in phishing names. Their scores are averaged into a
+          risk score from 0 to 100.</p>
+        <p>The reasons shown under each result come from testing which properties pushed the score
+          up or down. Extra warnings about the rest of the link (for example plain HTTP or a
+          login page) are simple rules and do not change the score.</p>
+        <p><strong>No tool is perfect.</strong> A low score does not prove a site is safe. If a message
+          rushes you to log in, pay or "verify" something, open the official app or type the
+          address yourself instead of clicking.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">BCA Major Project - Amity University Online. For learning purposes.</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
