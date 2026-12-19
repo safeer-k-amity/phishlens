@@ -1,0 +1,36 @@
+{
+  "rows": 235795,
+  "phishing": 100945,
+  "legitimate": 134850,
+  "duplicate_urls": 425,
+  "share_by_class": {
+    "legitimate": {
+      "has_www": 1.0,
+      "https": 1.0,
+      "has_path": 0.0
+    },
+    "phishing": {
+      "has_www": 0.4137,
+      "https": 0.4922,
+      "has_path": 0.2822
+    }
+  },
+  "rule_baselines": [
+    {
+      "rule": "URLSimilarityIndex = 100",
+      "accuracy": 0.9967
+    },
+    {
+      "rule": "Starts with https://www.",
+      "accuracy": 0.9895
+    },
+    {
+      "rule": "https + www + no path",
+      "accuracy": 0.9954
+    },
+    {
+      "rule": "Has no path",
+      "accuracy": 0.6927
+    }
+  ]
+}

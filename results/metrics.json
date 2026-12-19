@@ -1,0 +1,437 @@
+{
+  "data": {
+    "raw_rows": 235795,
+    "conflicting_hosts_removed": 58,
+    "unique_hosts": 219036,
+    "registered_domains": 197650,
+    "phishing_hosts": 84244,
+    "legitimate_hosts": 134792
+  },
+  "split": {
+    "train_hosts": 174844,
+    "test_hosts": 44192,
+    "train_phishing": 66975,
+    "test_phishing": 17269,
+    "domain_overlap_between_train_and_test": 0
+  },
+  "cross_validation": {
+    "Logistic Regression": {
+      "f1_mean": 0.7663722222923561,
+      "f1_std": 0.008062345150343684,
+      "auc_mean": 0.8576267030798945,
+      "auc_std": 0.004082736898937536
+    },
+    "Decision Tree": {
+      "f1_mean": 0.7763304448795797,
+      "f1_std": 0.006358310814473693,
+      "auc_mean": 0.8666329224847479,
+      "auc_std": 0.0031235858242647826
+    },
+    "Random Forest": {
+      "f1_mean": 0.7779134430220309,
+      "f1_std": 0.005266186803296902,
+      "auc_mean": 0.8633698661471824,
+      "auc_std": 0.0032853568679298245
+    },
+    "Gradient Boosting": {
+      "f1_mean": 0.7817408859268665,
+      "f1_std": 0.005572138440840716,
+      "auc_mean": 0.8730588177023357,
+      "auc_std": 0.002902331827433099
+    },
+    "Char n-gram LR": {
+      "f1_mean": 0.8103146153592775,
+      "f1_std": 0.008768734127241148,
+      "auc_mean": 0.9144623777834925,
+      "auc_std": 0.002608276311123853
+    }
+  },
+  "test": {
+    "Logistic Regression": {
+      "accuracy": 0.8463522809558292,
+      "precision": 0.8957027414847821,
+      "recall": 0.6867797787943715,
+      "f1": 0.7774500163880694,
+      "roc_auc": 0.8606898337653333,
+      "false_positive_rate": 0.051294432269806484,
+      "tp": 11860,
+      "fp": 1381,
+      "tn": 25542,
+      "fn": 5409,
+      "train_seconds": 0.7
+    },
+    "Decision Tree": {
+      "accuracy": 0.852665640839971,
+      "precision": 0.918338777414839,
+      "recall": 0.6837686026984771,
+      "f1": 0.7838815680286786,
+      "roc_auc": 0.8692164387877006,
+      "false_positive_rate": 0.039000111428889796,
+      "tp": 11808,
+      "fp": 1050,
+      "tn": 25873,
+      "fn": 5461,
+      "train_seconds": 0.4
+    },
+    "Random Forest": {
+      "accuracy": 0.8506517016654598,
+      "precision": 0.9013014368464606,
+      "recall": 0.6937865539405872,
+      "f1": 0.7840455467574111,
+      "roc_auc": 0.8675791049566215,
+      "false_positive_rate": 0.048731567804479445,
+      "tp": 11981,
+      "fp": 1312,
+      "tn": 25611,
+      "fn": 5288,
+      "train_seconds": 9.0
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.8556978638667632,
+      "precision": 0.9218435321456235,
+      "recall": 0.6891539753315189,
+      "f1": 0.7886941250538454,
+      "roc_auc": 0.8763506935135836,
+      "false_positive_rate": 0.03747724993499981,
+      "tp": 11901,
+      "fp": 1009,
+      "tn": 25914,
+      "fn": 5368,
+      "train_seconds": 2.8
+    },
+    "Char n-gram LR": {
+      "accuracy": 0.8729181752353367,
+      "precision": 0.9131976455570527,
+      "recall": 0.7456714343621519,
+      "f1": 0.8209754542556583,
+      "roc_auc": 0.9193761340645846,
+      "false_positive_rate": 0.04546298703710582,
+      "tp": 12877,
+      "fp": 1224,
+      "tn": 25699,
+      "fn": 4392,
+      "train_seconds": 16.3
+    },
+    "Hybrid (GB + n-gram)": {
+      "accuracy": 0.8788921071687184,
+      "precision": 0.9534972220108076,
+      "recall": 0.7254618101800915,
+      "f1": 0.823993685872139,
+      "roc_auc": 0.9203738944163832,
+      "false_positive_rate": 0.0226943505552873,
+      "tp": 12528,
+      "fp": 611,
+      "tn": 26312,
+      "fn": 4741,
+      "train_seconds": 19.0
+    }
+  },
+  "ranking_by_f1": [
+    "Hybrid (GB + n-gram)",
+    "Char n-gram LR",
+    "Gradient Boosting",
+    "Random Forest",
+    "Decision Tree",
+    "Logistic Regression"
+  ],
+  "mcnemar_best_vs_second": {
+    "best": "Hybrid (GB + n-gram)",
+    "second": "Char n-gram LR",
+    "a_right_b_wrong": 1240,
+    "a_wrong_b_right": 976,
+    "chi2": 31.213447653429604,
+    "p_value": 2.311592117960303e-08
+  },
+  "mcnemar_gb_vs_lr": {
+    "a_right_b_wrong": 1044,
+    "a_wrong_b_right": 631,
+    "chi2": 101.33970149253732,
+    "p_value": 7.74870362991866e-24
+  },
+  "latency_ms_per_url": 2.82,
+  "permutation_importance_gb": [
+    {
+      "feature": "suffix_is_generic",
+      "mean": 0.1059644795392014,
+      "std": 0.003465436829482222
+    },
+    {
+      "feature": "subdomain_depth",
+      "mean": 0.0900365855630065,
+      "std": 0.0025492378221611714
+    },
+    {
+      "feature": "is_private_suffix",
+      "mean": 0.08530181079351866,
+      "std": 0.0016039460412434656
+    },
+    {
+      "feature": "num_digits",
+      "mean": 0.047872788438261794,
+      "std": 0.004742026491043575
+    },
+    {
+      "feature": "num_dots",
+      "mean": 0.025386779357827072,
+      "std": 0.0019045080407732715
+    },
+    {
+      "feature": "suffix_length",
+      "mean": 0.02439221050724969,
+      "std": 0.0014913584939866015
+    },
+    {
+      "feature": "num_hyphens",
+      "mean": 0.01980338290788879,
+      "std": 0.0020220013513007544
+    },
+    {
+      "feature": "host_length",
+      "mean": 0.01725814389559477,
+      "std": 0.0020744642098591377
+    },
+    {
+      "feature": "host_entropy",
+      "mean": 0.013138157707310838,
+      "std": 0.0028167610365667584
+    },
+    {
+      "feature": "vowel_ratio",
+      "mean": 0.011170117550272418,
+      "std": 0.001313810272151734
+    },
+    {
+      "feature": "domain_length",
+      "mean": 0.007617248888578332,
+      "std": 0.001167482565027833
+    },
+    {
+      "feature": "max_consonant_run",
+      "mean": 0.007119464355575489,
+      "std": 0.001033731561404959
+    },
+    {
+      "feature": "suspicious_word_count",
+      "mean": 0.004174989168706999,
+      "std": 0.000284405760946238
+    },
+    {
+      "feature": "brand_in_domain",
+      "mean": 0.003140304735561328,
+      "std": 0.0012914884016636322
+    },
+    {
+      "feature": "brand_in_subdomain",
+      "mean": 0.0009639617761157294,
+      "std": 0.00012141341791811237
+    },
+    {
+      "feature": "longest_label",
+      "mean": 0.0007985715138807414,
+      "std": 0.0018489462426121523
+    },
+    {
+      "feature": "domain_has_digit",
+      "mean": 0.000336413455485185,
+      "std": 0.0002918981869621185
+    },
+    {
+      "feature": "is_punycode",
+      "mean": 0.00017141588109301776,
+      "std": 0.0003266578444833877
+    },
+    {
+      "feature": "domain_hyphens",
+      "mean": 3.531582777318576e-05,
+      "std": 0.0005259662787824797
+    },
+    {
+      "feature": "num_labels",
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "is_ip",
+      "mean": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "digit_ratio",
+      "mean": -0.0006671205783209455,
+      "std": 0.0005059185628868568
+    }
+  ],
+  "thresholds_hybrid": [
+    {
+      "threshold": 0.3,
+      "precision": 0.8269344359125812,
+      "recall": 0.8107012565869477,
+      "f1": 0.8187373899821632,
+      "false_positive_rate": 0.10882888236823533
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.9084832196264903,
+      "recall": 0.763391047541838,
+      "f1": 0.8296412838263059,
+      "false_positive_rate": 0.04932585521672919
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.9534972220108076,
+      "recall": 0.7254618101800915,
+      "f1": 0.823993685872139,
+      "false_positive_rate": 0.0226943505552873
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.9769110249855694,
+      "recall": 0.6860269847703978,
+      "f1": 0.8060280310246292,
+      "false_positive_rate": 0.010400029714370613
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.9903648853599786,
+      "recall": 0.6428281892408362,
+      "f1": 0.7796193552918042,
+      "false_positive_rate": 0.004011440032685808
+    },
+    {
+      "threshold": 0.8,
+      "precision": 0.9968841285296981,
+      "recall": 0.5928542474955122,
+      "f1": 0.7435273611968481,
+      "false_positive_rate": 0.0011885748244994986
+    }
+  ],
+  "accuracy_by_private_suffix": {
+    "regular_domain": 0.8643628509719222,
+    "free_hosting_suffix": 0.9971056439942113
+  },
+  "false_positive_examples": [
+    {
+      "host": "support.solwininfotech.com",
+      "prob": 0.9415414808321869
+    },
+    {
+      "host": "non-man-entry-tank-cleaning-oil-recovery.com",
+      "prob": 0.9399229230592606
+    },
+    {
+      "host": "live.1001chudo.ru",
+      "prob": 0.9325357397132645
+    },
+    {
+      "host": "claimsecure.com",
+      "prob": 0.9217760258544185
+    },
+    {
+      "host": "httpvshttps.com",
+      "prob": 0.9169830301172355
+    },
+    {
+      "host": "ky-fit.live",
+      "prob": 0.9130493806782307
+    },
+    {
+      "host": "pro-smm.biz",
+      "prob": 0.908547241773294
+    },
+    {
+      "host": "dish.1001chudo.ru",
+      "prob": 0.8981383137804051
+    },
+    {
+      "host": "n-e-v.info",
+      "prob": 0.8887900508022875
+    },
+    {
+      "host": "milesmcbain.xyz",
+      "prob": 0.8828303829173999
+    },
+    {
+      "host": "polyplay.xyz",
+      "prob": 0.8813629899059545
+    },
+    {
+      "host": "site.videobrasil.org.br",
+      "prob": 0.8680320084430073
+    },
+    {
+      "host": "valoro.xyz",
+      "prob": 0.8534662340527102
+    },
+    {
+      "host": "shortest.link",
+      "prob": 0.8444638440992428
+    },
+    {
+      "host": "saas-secure.com",
+      "prob": 0.8407525009053073
+    }
+  ],
+  "false_negative_examples": [
+    {
+      "host": "all.co.uk",
+      "prob": 0.0158396194974188
+    },
+    {
+      "host": "sso.org",
+      "prob": 0.026800912329339538
+    },
+    {
+      "host": "uack.org",
+      "prob": 0.03170745484469185
+    },
+    {
+      "host": "dch.org.nz",
+      "prob": 0.0319169268319981
+    },
+    {
+      "host": "zote.org",
+      "prob": 0.03359866797496415
+    },
+    {
+      "host": "wun.org",
+      "prob": 0.03485848168858845
+    },
+    {
+      "host": "petj.org",
+      "prob": 0.036236942706985686
+    },
+    {
+      "host": "yumura-kosyo.co.jp",
+      "prob": 0.036500900246695875
+    },
+    {
+      "host": "ocls.co.uk",
+      "prob": 0.03737509792629512
+    },
+    {
+      "host": "tvad.org",
+      "prob": 0.03761397139002424
+    },
+    {
+      "host": "jaycees.co.uk",
+      "prob": 0.04144415897954012
+    },
+    {
+      "host": "thirdrange.co.uk",
+      "prob": 0.04196541279455154
+    },
+    {
+      "host": "gumm.org",
+      "prob": 0.04209057735557618
+    },
+    {
+      "host": "hospitalitysource.co.uk",
+      "prob": 0.04265268976911035
+    },
+    {
+      "host": "imsa.com.au",
+      "prob": 0.04298672114556522
+    }
+  ],
+  "seconds_total": 166.4
+}
